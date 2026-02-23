@@ -1,0 +1,28 @@
+services:
+  backend:
+    build: backend
+    hostname: backend-host
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    networks:
+      - Assignment-network
+
+  frontend:
+    build: frontend
+    hostname: frontend-host
+    ports:
+      - "5000:5000"
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/app
+    environment:
+      - BACKEND_URL=http://backend-host:8000/process
+    networks:
+      - Assignment-network
+
+networks:
+  Assignment-network: {}
+  
